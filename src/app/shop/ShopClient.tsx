@@ -97,11 +97,88 @@ export default function ShopClient({
       </div>
 
       {/* Control Bar: Categories, Search, Filters */}
-      <div className="bg-white rounded-2xl border border-aura-border p-4 sm:p-5 shadow-subtle mb-10">
-        <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
-          
+      <div className="bg-white rounded-xl sm:rounded-2xl border border-aura-border p-3.5 sm:p-5 shadow-subtle mb-6 sm:mb-10">
+        {/* Mobile View: Full-width search bar on top */}
+        <div className="flex flex-col gap-2.5 lg:hidden mb-2">
+          <div className="relative w-full">
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search products..."
+              className="w-full pl-9 pr-8 py-2 rounded-full border border-aura-border bg-aura-cream/50 text-xs text-aura-textPrimary placeholder:text-aura-textMuted focus:outline-none focus:border-aura-gold focus:bg-white transition-colors"
+            />
+            <Search className="w-3.5 h-3.5 text-aura-textMuted absolute left-3 top-2.5" />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => setSearchQuery('')}
+                className="absolute right-3 top-2 text-aura-textMuted hover:text-aura-textPrimary p-0.5"
+                aria-label="Clear search"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            )}
+          </div>
+
+          {/* Mobile Secondary Row: Sort Dropdown & Filter Toggle */}
+          <div className="flex items-center justify-between gap-2">
+            {/* Sort Dropdown */}
+            <div className="relative flex-1">
+              <select
+                value={sortBy}
+                onChange={(e) => setSortBy(e.target.value as any)}
+                className="w-full appearance-none bg-aura-cream/60 border border-aura-border rounded-full pl-3 pr-7 py-2 text-xs font-medium text-aura-textPrimary focus:outline-none focus:border-aura-gold cursor-pointer"
+              >
+                <option value="newest">Sort: Newest</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+              </select>
+              <ArrowUpDown className="w-3 h-3 text-aura-textMuted absolute right-2.5 top-2.5 pointer-events-none" />
+            </div>
+
+            {/* Filter Toggle Button */}
+            <button
+              type="button"
+              onClick={() => setMobileFilterOpen(!mobileFilterOpen)}
+              className={`flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-full border text-xs font-medium transition-colors ${
+                mobileFilterOpen || selectedCategory !== 'all' || inStockOnly
+                  ? 'bg-aura-gold text-white border-aura-gold font-semibold'
+                  : 'bg-aura-cream/60 border-aura-border text-aura-textPrimary'
+              }`}
+              aria-label="Categories & Filters"
+            >
+              <SlidersHorizontal className="w-3.5 h-3.5" />
+              <span>Filters</span>
+              {(selectedCategory !== 'all' || inStockOnly) && (
+                <span className="w-1.5 h-1.5 rounded-full bg-white ml-0.5" />
+              )}
+            </button>
+          </div>
+
+          {/* Mobile Quick Category Scroll Bar */}
+          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 pt-1 -mx-1 px-1">
+            {categories.map((cat) => (
+              <button
+                key={cat.id}
+                type="button"
+                onClick={() => setSelectedCategory(cat.id)}
+                className={`px-3 py-1.5 rounded-full text-[11px] font-medium whitespace-nowrap transition-all flex-shrink-0 ${
+                  selectedCategory === cat.id
+                    ? 'bg-aura-gold text-white shadow-subtle font-semibold'
+                    : 'bg-aura-cream border border-aura-border text-aura-textSecondary hover:text-aura-textPrimary'
+                }`}
+              >
+                {cat.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Desktop View (lg+) */}
+        <div className="hidden lg:flex items-center justify-between gap-4">
           {/* Category Tabs (Desktop) */}
-          <div className="hidden lg:flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0">
+          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0">
             {categories.map((cat) => (
               <button
                 key={cat.id}
@@ -118,7 +195,7 @@ export default function ShopClient({
             ))}
           </div>
 
-          {/* Search Input & Controls */}
+          {/* Search Input & Controls (Desktop) */}
           <div className="flex items-center gap-3 flex-1 lg:max-w-md lg:justify-end">
             <div className="relative flex-1">
               <input
@@ -154,45 +231,26 @@ export default function ShopClient({
               </select>
               <ArrowUpDown className="w-3.5 h-3.5 text-aura-textMuted absolute right-2.5 top-3 pointer-events-none" />
             </div>
-
-            {/* Mobile Filter Button */}
-            <button
-              type="button"
-              onClick={() => setMobileFilterOpen(!mobileFilterOpen)}
-              className="lg:hidden p-2.5 rounded-full border border-aura-border bg-aura-cream/50 text-aura-textPrimary"
-              aria-label="Filter"
-            >
-              <SlidersHorizontal className="w-4 h-4" />
-            </button>
           </div>
         </div>
 
-        {/* Mobile Category & Stock filters */}
+        {/* Mobile Filter Collapsible */}
         {mobileFilterOpen && (
-          <div className="lg:hidden pt-4 mt-4 border-t border-aura-borderLight space-y-4 animate-fadeIn">
-            <div>
-              <span className="text-xs font-semibold text-aura-textSecondary block mb-2">
-                Filter by Category
-              </span>
-              <div className="flex flex-wrap gap-2">
-                {categories.map((cat) => (
-                  <button
-                    key={cat.id}
-                    type="button"
-                    onClick={() => {
-                      setSelectedCategory(cat.id);
-                      setMobileFilterOpen(false);
-                    }}
-                    className={`px-3 py-1.5 rounded-full text-xs font-medium ${
-                      selectedCategory === cat.id
-                        ? 'bg-aura-gold text-white font-semibold'
-                        : 'bg-aura-cream border border-aura-border text-aura-textSecondary'
-                    }`}
-                  >
-                    {cat.label}
-                  </button>
-                ))}
-              </div>
+          <div className="lg:hidden pt-3 mt-2 border-t border-aura-borderLight space-y-3 animate-fadeIn">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-semibold text-aura-textPrimary">Categories & Stock</span>
+              {(selectedCategory !== 'all' || inStockOnly) && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSelectedCategory('all');
+                    setInStockOnly(false);
+                  }}
+                  className="text-xs text-aura-goldDark hover:underline"
+                >
+                  Reset
+                </button>
+              )}
             </div>
 
             <div className="flex items-center gap-2">
@@ -210,9 +268,9 @@ export default function ShopClient({
           </div>
         )}
 
-        {/* Desktop in-stock toggle & counts bar */}
-        <div className="hidden lg:flex items-center justify-between pt-3 mt-3 border-t border-aura-borderLight text-xs sm:text-sm text-aura-textMuted">
-          <div className="flex items-center gap-2">
+        {/* Counts & Clear Filters bar */}
+        <div className="flex items-center justify-between pt-2.5 mt-2 border-t border-aura-borderLight text-xs text-aura-textMuted">
+          <div className="hidden lg:flex items-center gap-2">
             <input
               type="checkbox"
               id="desktop-in-stock"
@@ -225,28 +283,26 @@ export default function ShopClient({
             </label>
           </div>
 
-          <div className="flex items-center gap-4">
-            <span>Showing {filteredProducts.length} item(s)</span>
-            {(selectedCategory !== 'all' || searchQuery || inStockOnly) && (
-              <button
-                type="button"
-                onClick={() => {
-                  setSelectedCategory('all');
-                  setSearchQuery('');
-                  setInStockOnly(false);
-                }}
-                className="text-aura-goldDark hover:underline font-medium text-xs sm:text-sm"
-              >
-                Clear all filters
-              </button>
-            )}
-          </div>
+          <span>Showing {filteredProducts.length} item(s)</span>
+          {(selectedCategory !== 'all' || searchQuery || inStockOnly) && (
+            <button
+              type="button"
+              onClick={() => {
+                setSelectedCategory('all');
+                setSearchQuery('');
+                setInStockOnly(false);
+              }}
+              className="text-aura-goldDark hover:underline font-medium text-xs sm:text-sm"
+            >
+              Clear all filters
+            </button>
+          )}
         </div>
       </div>
 
       {/* Products Grid */}
       {filteredProducts.length > 0 ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6">
           {filteredProducts.map((product, idx) => {
             const staggerDelay = (String((idx % 4) + 1)) as '1' | '2' | '3' | '4';
             return (
@@ -261,25 +317,25 @@ export default function ShopClient({
         </div>
       ) : (
         /* Compact, intentional empty state */
-        <div className="bg-white rounded-2xl border border-aura-border p-8 sm:p-10 text-center max-w-xl mx-auto shadow-subtle">
-          <div className="w-12 h-12 rounded-full bg-aura-accentBg mx-auto flex items-center justify-center text-aura-gold mb-3">
-            <Sparkles className="w-6 h-6" />
+        <div className="bg-white rounded-xl sm:rounded-2xl border border-aura-border p-5 sm:p-7 text-center max-w-md mx-auto shadow-subtle my-4">
+          <div className="w-10 h-10 rounded-full bg-aura-cream mx-auto flex items-center justify-center text-aura-gold mb-2 border border-aura-borderLight">
+            <Sparkles className="w-5 h-5" />
           </div>
-          <h3 className="font-serif text-lg font-bold text-aura-textPrimary mb-1.5">
+          <h3 className="font-serif text-base font-bold text-aura-textPrimary mb-1">
             {searchQuery ? 'No items found' : 'New products coming soon'}
           </h3>
-          <p className="text-xs sm:text-sm text-aura-textSecondary max-w-md mx-auto leading-relaxed mb-6">
+          <p className="text-xs text-aura-textSecondary max-w-xs mx-auto leading-relaxed mb-4">
             {searchQuery 
               ? 'Try checking your spelling or clearing the search box to browse all items.' 
               : 'We are currently updating our catalog with fresh items. Please message us on WhatsApp to check available designs, prices, and stock.'}
           </p>
 
-          <div className="flex flex-wrap items-center justify-center gap-3">
+          <div className="flex flex-wrap items-center justify-center gap-2">
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => setSearchQuery('')}
-                className="px-5 py-2.5 bg-aura-cream border border-aura-border text-aura-textPrimary rounded-full text-xs sm:text-sm font-medium hover:bg-aura-accentBg transition-colors"
+                className="px-4 py-2 bg-aura-cream border border-aura-border text-aura-textPrimary rounded-full text-xs font-medium hover:bg-aura-accentBg transition-colors"
               >
                 Clear search
               </button>
@@ -288,9 +344,9 @@ export default function ShopClient({
               href={`https://wa.me/91${whatsAppNumber}?text=${encodeURIComponent(`Hi Thirika Aura, I am looking for items in your ${selectedCategory !== 'all' ? selectedCategory : 'shop'} collection.`)}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-6 py-2.5 bg-emerald-700 hover:bg-emerald-800 text-white rounded-full text-xs sm:text-sm font-semibold transition-colors tactile-button flex items-center gap-2"
+              className="px-5 py-2.5 bg-emerald-700 hover:bg-emerald-800 text-white rounded-full text-xs font-semibold transition-colors tactile-button flex items-center gap-1.5 shadow-subtle"
             >
-              <MessageCircle className="w-4 h-4" />
+              <MessageCircle className="w-3.5 h-3.5" />
               <span>Enquire on WhatsApp</span>
             </a>
           </div>

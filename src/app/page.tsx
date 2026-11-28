@@ -112,23 +112,23 @@ export default async function HomePage() {
           </RevealOnScroll>
 
           <RevealOnScroll delay="1">
-            <h1 className="font-serif text-3xl sm:text-5xl md:text-6xl font-bold text-aura-textPrimary leading-[1.16] tracking-tight max-w-3xl mb-6">
-              Jewellery, sambirani, hair extensions and blouse stitching
+            <h1 className="font-serif text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-aura-textPrimary leading-[1.18] sm:leading-[1.15] tracking-tight max-w-3xl mb-4 sm:mb-6">
+              Find something special for your style, your home, and every occasion.
             </h1>
           </RevealOnScroll>
 
           <RevealOnScroll delay="2">
-            <p className="text-base sm:text-lg md:text-xl text-aura-textSecondary leading-relaxed max-w-2xl mb-8 font-normal">
-              Find something special for your style, your home, and every occasion.
+            <p className="text-sm sm:text-base md:text-lg text-aura-textSecondary leading-relaxed max-w-xl mb-6 sm:mb-8 font-normal">
+              Browse the shop or message us if you need help choosing.
             </p>
           </RevealOnScroll>
 
           {/* Action Buttons */}
           <RevealOnScroll delay="3">
-            <div className="flex flex-wrap items-center justify-center gap-3.5 mb-10 w-full sm:w-auto">
+            <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3.5 mb-8 sm:mb-10 w-full sm:w-auto">
               <Link
                 href="/shop"
-                className="px-8 py-3.5 bg-aura-gold hover:bg-aura-goldDark text-white font-medium rounded-full text-sm sm:text-[15px] tracking-wide transition-all shadow-subtle hover:shadow-card flex items-center justify-center gap-2 tactile-button w-full sm:w-auto"
+                className="px-6 sm:px-8 py-3 sm:py-3.5 bg-aura-gold hover:bg-aura-goldDark text-white font-medium rounded-full text-xs sm:text-[15px] tracking-wide transition-all shadow-subtle hover:shadow-card flex items-center justify-center gap-2 tactile-button w-full sm:w-auto"
               >
                 <span>Shop collections</span>
                 <ArrowRight className="w-4 h-4" />
@@ -136,7 +136,7 @@ export default async function HomePage() {
 
               <Link
                 href="/stitching"
-                className="px-7 py-3.5 bg-white hover:bg-aura-accentBg border border-aura-border hover:border-aura-gold text-aura-textPrimary font-medium rounded-full text-sm sm:text-[15px] tracking-wide transition-all shadow-subtle flex items-center justify-center gap-2 tactile-button w-full sm:w-auto"
+                className="px-5 sm:px-7 py-3 sm:py-3.5 bg-white hover:bg-aura-accentBg border border-aura-border hover:border-aura-gold text-aura-textPrimary font-medium rounded-full text-xs sm:text-[15px] tracking-wide transition-all shadow-subtle flex items-center justify-center gap-2 tactile-button w-full sm:w-auto"
               >
                 <Scissors className="w-4 h-4 text-aura-goldDark" />
                 <span>Ask about stitching</span>
@@ -146,7 +146,7 @@ export default async function HomePage() {
                 href={`https://wa.me/91${whatsAppNumber}?text=${encodeURIComponent('Hi Thirika Aura, I would like to check your collections or ask a question.')}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-7 py-3.5 bg-emerald-700 hover:bg-emerald-800 text-white font-medium rounded-full text-sm sm:text-[15px] tracking-wide transition-all shadow-subtle flex items-center justify-center gap-2 tactile-button w-full sm:w-auto"
+                className="px-5 sm:px-7 py-3 sm:py-3.5 bg-emerald-700 hover:bg-emerald-800 text-white font-medium rounded-full text-xs sm:text-[15px] tracking-wide transition-all shadow-subtle flex items-center justify-center gap-2 tactile-button w-full sm:w-auto"
               >
                 <MessageCircle className="w-4 h-4" />
                 <span>Message us on WhatsApp</span>
@@ -194,54 +194,55 @@ export default async function HomePage() {
       </section>
 
       {/* =================================================================== */}
-      {/* 2. CATEGORY TILES (5 Categories in Exact Order - Clean Design)      */}
+      {/* 2. CATEGORY TILES (Compact 2-col on mobile, 5-col on desktop)       */}
       {/* =================================================================== */}
-      <section className="py-16 sm:py-20 bg-aura-ivory border-b border-aura-border">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="py-10 sm:py-16 bg-aura-ivory border-b border-aura-border">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
           
-          <RevealOnScroll className="text-center max-w-2xl mx-auto mb-14">
-            <span className="text-xs uppercase tracking-[0.25em] text-aura-gold font-semibold block mb-2">
+          <RevealOnScroll className="text-center max-w-2xl mx-auto mb-8 sm:mb-12">
+            <span className="text-[11px] sm:text-xs uppercase tracking-[0.25em] text-aura-gold font-semibold block mb-1.5">
               Our Collections
             </span>
-            <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-aura-textPrimary mb-3">
+            <h2 className="font-serif text-xl sm:text-3xl md:text-4xl font-bold text-aura-textPrimary mb-2">
               Browse What We Offer
             </h2>
-            <div className="w-16 h-0.5 bg-aura-gold mx-auto rounded-full" />
+            <div className="w-12 sm:w-16 h-0.5 bg-aura-gold mx-auto rounded-full" />
           </RevealOnScroll>
 
-          {/* 5 Cards Grid - Clean, Consistent & NO repeated brand logos */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5 sm:gap-6">
-            {categories.map((cat) => {
+          {/* 5 Cards Grid - 2 columns on mobile, 5 columns on desktop */}
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-2.5 sm:gap-4 lg:gap-5">
+            {categories.map((cat, idx) => {
               const Icon = cat.icon;
+              const isLast = idx === categories.length - 1;
               return (
-                <RevealOnScroll key={cat.id} delay={cat.delay}>
+                <RevealOnScroll 
+                  key={cat.id} 
+                  delay={cat.delay}
+                  className={isLast ? 'col-span-2 md:col-span-1 lg:col-span-1' : ''}
+                >
                   <Link
                     href={cat.href}
-                    className="group bg-white rounded-2xl border border-aura-border hover:border-aura-gold/60 p-5 sm:p-6 flex flex-col justify-between h-full tactile-card shadow-subtle hover:shadow-card transition-all"
+                    className="group bg-white rounded-xl sm:rounded-2xl border border-aura-border hover:border-aura-gold/70 p-3 sm:p-4 md:p-5 flex flex-col justify-between h-full tactile-card shadow-subtle hover:shadow-card transition-all"
                   >
                     <div>
-                      {/* Refined Icon Block (No repeated logos) */}
-                      <div className="w-12 h-12 rounded-xl bg-aura-cream border border-aura-border flex items-center justify-center text-aura-goldDark mb-4 group-hover:scale-105 group-hover:border-aura-gold transition-all duration-300">
-                        <Icon className="w-6 h-6" />
+                      {/* Compact Icon Block */}
+                      <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg bg-aura-cream border border-aura-borderLight flex items-center justify-center text-aura-goldDark mb-2.5 sm:mb-3 group-hover:scale-105 group-hover:border-aura-gold transition-all duration-300">
+                        <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
                       </div>
 
-                      <span className="text-[11px] uppercase tracking-[0.2em] text-aura-gold font-semibold block mb-1">
+                      <span className="text-[9px] sm:text-[10px] uppercase tracking-[0.18em] text-aura-gold font-semibold block mb-0.5">
                         {cat.number}
                       </span>
                       
-                      <h3 className="font-serif text-base sm:text-lg font-bold text-aura-textPrimary group-hover:text-aura-goldDark transition-colors mb-2">
+                      <h3 className="font-serif text-xs sm:text-sm md:text-base font-bold text-aura-textPrimary group-hover:text-aura-goldDark transition-colors leading-snug line-clamp-2">
                         {cat.name}
                       </h3>
-                      
-                      <p className="text-xs sm:text-sm text-aura-textSecondary leading-relaxed">
-                        {cat.description}
-                      </p>
                     </div>
 
                     {/* Bottom CTA Link */}
-                    <div className="mt-5 pt-3.5 border-t border-aura-borderLight flex items-center justify-between text-xs font-semibold text-aura-goldDark">
+                    <div className="mt-2.5 sm:mt-3 pt-2 sm:pt-2.5 border-t border-aura-borderLight/80 flex items-center justify-between text-[10px] sm:text-xs font-semibold text-aura-goldDark">
                       <span>View items</span>
-                      <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                      <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
                     </div>
                   </Link>
                 </RevealOnScroll>

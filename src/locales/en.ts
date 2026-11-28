@@ -16,8 +16,8 @@ export const en = {
   },
   hero: {
     badge: "EST. 2026 • Thirika Aura",
-    title: "Jewellery, sambirani, hair extensions and blouse stitching",
-    subtitle: "Find something special for your style, your home, and every occasion.",
+    title: "Find something special for your style, your home, and every occasion.",
+    subtitle: "Browse the shop or message us if you need help choosing.",
     exploreShop: "Shop collections",
     customStitching: "Ask about stitching",
     chatWhatsApp: "Message us on WhatsApp",
