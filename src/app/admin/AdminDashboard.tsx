@@ -133,20 +133,31 @@ export default function AdminDashboard({
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'Failed to save product');
 
-      // Update state
-      const saved = data.product;
-      setProducts((prev) => {
-        const idx = prev.findIndex((p) => p.id === saved.id);
-        if (idx >= 0) {
-          const updated = [...prev];
-          updated[idx] = saved;
-          return updated;
+      // Re-sync entire catalogue directly from Supabase
+      try {
+        const listRes = await fetch('/api/admin/products');
+        if (listRes.ok) {
+          const listData = await listRes.json();
+          if (Array.isArray(listData.products)) {
+            setProducts(listData.products);
+          }
         }
-        return [saved, ...prev];
-      });
+      } catch {
+        // Fallback to optimistic state
+        const saved = data.product;
+        setProducts((prev) => {
+          const idx = prev.findIndex((p) => p.id === saved.id);
+          if (idx >= 0) {
+            const updated = [...prev];
+            updated[idx] = saved;
+            return updated;
+          }
+          return [saved, ...prev];
+        });
+      }
 
       setIsEditingProduct(false);
-      showToast(`Product "${saved.name}" saved successfully`);
+      showToast(`Product "${data.product.name}" saved and published successfully`);
     } catch (err: any) {
       showToast(err.message, 'error');
     } finally {
@@ -159,7 +170,8 @@ export default function AdminDashboard({
 
     try {
       const res = await fetch(`/api/admin/products?id=${id}`, { method: 'DELETE' });
-      if (!res.ok) throw new Error('Failed to delete product');
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || 'Failed to delete product');
 
       setProducts((prev) => prev.filter((p) => p.id !== id));
       showToast(`Product "${name}" deleted`);
@@ -176,9 +188,10 @@ export default function AdminDashboard({
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(updated),
       });
-      if (!res.ok) throw new Error('Update failed');
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || 'Update failed');
 
-      setProducts((prev) => prev.map((p) => (p.id === product.id ? updated : p)));
+      setProducts((prev) => prev.map((p) => (p.id === product.id ? data.product || updated : p)));
       showToast(`"${product.name}" is now ${updated.isPublished ? 'Published' : 'Unpublished'}`);
     } catch (err: any) {
       showToast(err.message, 'error');
@@ -193,9 +206,10 @@ export default function AdminDashboard({
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(updated),
       });
-      if (!res.ok) throw new Error('Update failed');
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || 'Update failed');
 
-      setProducts((prev) => prev.map((p) => (p.id === product.id ? updated : p)));
+      setProducts((prev) => prev.map((p) => (p.id === product.id ? data.product || updated : p)));
       showToast(`"${product.name}" marked as ${updated.inStock ? 'In Stock' : 'Out of Stock'}`);
     } catch (err: any) {
       showToast(err.message, 'error');
@@ -232,7 +246,7 @@ export default function AdminDashboard({
         images: [...(prev.images || []), newImage],
       }));
 
-      showToast('Image uploaded successfully');
+      showToast('Photo uploaded to gallery. Click "Save Product" below to publish.');
     } catch (err: any) {
       showToast(err.message, 'error');
     } finally {

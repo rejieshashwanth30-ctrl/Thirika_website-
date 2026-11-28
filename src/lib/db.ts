@@ -182,31 +182,12 @@ export async function getProducts(options?: {
         updatedAt: p.updated_at,
       }));
     } catch (e) {
-      console.warn('Supabase products fetch failed, using local store:', e);
+      console.error('Supabase products fetch failed:', e);
+      return [];
     }
   }
 
-  // Local store fallback
-  const store = ensureDataStore();
-  let list = store.products;
-
-  if (publishedOnly) {
-    list = list.filter((p) => p.isPublished);
-  }
-  if (options?.category) {
-    if (options.category === 'one-gram-gold' || options.category === 'jewellery') {
-      list = list.filter((p) => p.category === 'one-gram-gold' || p.category === 'jewellery');
-    } else if (options.category === 'pooja-things' || options.category === 'sambirani') {
-      list = list.filter((p) => p.category === 'pooja-things' || p.category === 'sambirani');
-    } else {
-      list = list.filter((p) => p.category === options.category);
-    }
-  }
-  if (options?.featuredOnly) {
-    list = list.filter((p) => p.isFeatured);
-  }
-
-  return list.sort((a, b) => a.displayOrder - b.displayOrder);
+  return [];
 }
 
 export async function getProductBySlug(slug: string): Promise<Product | null> {
@@ -247,12 +228,12 @@ export async function getProductBySlug(slug: string): Promise<Product | null> {
         };
       }
     } catch (e) {
-      console.warn('Supabase product query error:', e);
+      console.error('Supabase product query error:', e);
+      return null;
     }
   }
 
-  const store = ensureDataStore();
-  return store.products.find((p) => p.slug === slug) || null;
+  return null;
 }
 
 export async function saveProduct(productData: Partial<Product> & { name: string; price: number; category: any }): Promise<Product> {
@@ -322,20 +303,6 @@ export async function saveProduct(productData: Partial<Product> & { name: string
     throw new Error('Supabase is not configured. Please check your Supabase environment variables.');
   }
 
-  // Also update local store as secondary cache
-  try {
-    const store = ensureDataStore();
-    const existingIdx = store.products.findIndex((p) => p.id === id);
-    if (existingIdx >= 0) {
-      store.products[existingIdx] = newProduct;
-    } else {
-      store.products.unshift(newProduct);
-    }
-    saveLocalStore(store);
-  } catch (storeErr) {
-    console.warn('Local store update warning:', storeErr);
-  }
-
   return newProduct;
 }
 
@@ -349,12 +316,6 @@ export async function deleteProduct(id: string): Promise<boolean> {
   } else {
     throw new Error('Supabase is not configured.');
   }
-
-  try {
-    const store = ensureDataStore();
-    store.products = store.products.filter((p) => p.id !== id);
-    saveLocalStore(store);
-  } catch {}
 
   return true;
 }
