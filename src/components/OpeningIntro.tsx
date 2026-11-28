@@ -110,7 +110,7 @@ export default function OpeningIntro() {
           <div className="flex items-center justify-center gap-2 text-xs uppercase tracking-[0.25em] text-aura-gold font-medium">
             <span>EST. 2026</span>
             <span className="w-1 h-1 rounded-full bg-aura-gold/60" />
-            <span>Online Boutique</span>
+            <span>Elevate Your Everyday Aura</span>
           </div>
         </div>
       </div>

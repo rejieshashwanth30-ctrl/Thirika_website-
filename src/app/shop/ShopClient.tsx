@@ -35,22 +35,27 @@ export default function ShopClient({
   const [inStockOnly, setInStockOnly] = useState(false);
   const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
 
-  // 5 Categories in exact required order
+  // 6 Categories in exact required order
   const categories = [
     { id: 'all', label: 'All Collections' },
     { id: 'antique-jewellery', label: 'Antique Jewellery' },
     { id: 'one-gram-gold', label: '1 Gram Gold Jewellery' },
     { id: 'hair-extensions', label: 'Hair Extensions' },
-    { id: 'sambirani', label: 'Sambirani' },
+    { id: 'aari-work', label: 'Aari Work' },
     { id: 'blouse-stitching', label: 'Blouse Stitching' },
+    { id: 'pooja-things', label: 'Poooja Things' },
   ];
 
   const filteredProducts = useMemo(() => {
     return initialProducts.filter((product) => {
-      // Category filter with alias handling (one-gram-gold matches 'one-gram-gold' or legacy 'jewellery')
+      // Category filter with alias handling (one-gram-gold / jewellery, pooja-things / sambirani)
       if (selectedCategory !== 'all') {
         if (selectedCategory === 'one-gram-gold') {
           if (product.category !== 'one-gram-gold' && product.category !== 'jewellery') {
+            return false;
+          }
+        } else if (selectedCategory === 'pooja-things') {
+          if (product.category !== 'pooja-things' && product.category !== 'sambirani') {
             return false;
           }
         } else if (product.category !== selectedCategory) {
@@ -202,7 +207,7 @@ export default function ShopClient({
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search jewellery, sambirani, hair extensions..."
+                placeholder="Search jewellery, hair extensions, poooja things..."
                 className="w-full pl-9 pr-8 py-2 rounded-full border border-aura-border bg-aura-cream/50 text-sm text-aura-textPrimary placeholder:text-aura-textMuted focus:outline-none focus:border-aura-gold"
               />
               <Search className="w-4 h-4 text-aura-textMuted absolute left-3 top-3" />

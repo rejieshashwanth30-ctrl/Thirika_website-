@@ -29,11 +29,11 @@ const DATA_FILE = path.join(DATA_DIR, 'store.json');
 
 const DEFAULT_SETTINGS: SiteSettings = {
   businessName: 'Thirika Aura',
-  tagline: 'Jewellery, sambirani, hair extensions and blouse stitching',
+  tagline: 'Elevate Your Everyday Aura',
   whatsAppNumber: '9363578091',
   whatsAppCountryCode: '91',
   youtubeUrl: 'https://youtube.com/@thirikaaura?si=py1T0u6R2CHd42Mo',
-  aboutStory: 'Thirika Aura is an independent business started in 2026. We offer antique jewellery, 1 gram gold jewellery, fragrant sambirani, hair extensions, and blouse stitching.',
+  aboutStory: 'Thirika Aura is an independent business started in 2026. We offer antique jewellery, 1 gram gold jewellery, hair extensions, aari work, blouse stitching, and poooja things.',
   aboutValues: 'We believe in good quality materials, honest pricing, and friendly service for every customer.',
   contactEmail: '',
   contactAddress: '',
@@ -142,6 +142,8 @@ export async function getProducts(options?: {
       if (options?.category) {
         if (options.category === 'one-gram-gold' || options.category === 'jewellery') {
           query = query.in('category', ['one-gram-gold', 'jewellery']);
+        } else if (options.category === 'pooja-things' || options.category === 'sambirani') {
+          query = query.in('category', ['pooja-things', 'sambirani']);
         } else {
           query = query.eq('category', options.category);
         }
@@ -189,6 +191,8 @@ export async function getProducts(options?: {
   if (options?.category) {
     if (options.category === 'one-gram-gold' || options.category === 'jewellery') {
       list = list.filter((p) => p.category === 'one-gram-gold' || p.category === 'jewellery');
+    } else if (options.category === 'pooja-things' || options.category === 'sambirani') {
+      list = list.filter((p) => p.category === 'pooja-things' || p.category === 'sambirani');
     } else {
       list = list.filter((p) => p.category === options.category);
     }

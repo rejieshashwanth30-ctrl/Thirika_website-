@@ -92,8 +92,9 @@ export default function Header({ settings }: HeaderProps) {
     { href: '/shop/antique-jewellery', label: 'Antique Jewellery' },
     { href: '/shop/one-gram-gold', label: '1 Gram Gold Jewellery' },
     { href: '/shop/hair-extensions', label: 'Hair Extensions' },
-    { href: '/shop/sambirani', label: 'Sambirani' },
+    { href: '/shop/aari-work', label: 'Aari Work' },
     { href: '/stitching', label: 'Blouse Stitching' },
+    { href: '/shop/pooja-things', label: 'Poooja Things' },
   ];
 
   const handleSearchSubmit = (e: React.FormEvent) => {
@@ -293,7 +294,7 @@ export default function Header({ settings }: HeaderProps) {
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search jewellery, sambirani, hair extensions..."
+                  placeholder="Search jewellery, hair extensions, aari work, poooja things..."
                   className="w-full pl-10 pr-9 py-2.5 rounded-full border border-aura-gold/50 bg-white text-aura-textPrimary placeholder:text-aura-textMuted text-sm focus:outline-none focus:border-aura-gold focus:ring-1 focus:ring-aura-gold shadow-sm"
                 />
                 <Search className="w-4 h-4 text-aura-textMuted absolute left-3.5 top-3.5" />

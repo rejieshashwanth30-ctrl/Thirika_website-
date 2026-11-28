@@ -3,8 +3,10 @@ export type ProductCategory =
   | 'one-gram-gold'
   | 'jewellery' // preserved for legacy compatibility
   | 'hair-extensions'
-  | 'sambirani' 
-  | 'blouse-stitching';
+  | 'aari-work'
+  | 'blouse-stitching'
+  | 'pooja-things'
+  | 'sambirani'; // mapped to pooja-things for legacy compatibility
 
 export interface ProductOption {
   name: string; // e.g. "Design", "Color", "Length", "Pack Size"

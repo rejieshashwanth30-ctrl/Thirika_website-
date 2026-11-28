@@ -551,9 +551,13 @@ export default function AdminDashboard({
                               ? '1 Gram Gold Jewellery'
                               : prod.category === 'hair-extensions'
                               ? 'Hair Extensions'
-                              : prod.category === 'sambirani'
-                              ? 'Sambirani'
-                              : 'Blouse Stitching'}
+                              : prod.category === 'aari-work'
+                              ? 'Aari Work'
+                              : prod.category === 'blouse-stitching'
+                              ? 'Blouse Stitching'
+                              : prod.category === 'pooja-things' || prod.category === 'sambirani'
+                              ? 'Poooja Things'
+                              : 'General'}
                           </span>
                           <h4 className="font-serif text-sm font-bold text-aura-textPrimary truncate">
                             {prod.name}
@@ -1059,8 +1063,9 @@ export default function AdminDashboard({
                     <option value="antique-jewellery">Antique Jewellery</option>
                     <option value="one-gram-gold">1 Gram Gold Jewellery</option>
                     <option value="hair-extensions">Hair Extensions</option>
-                    <option value="sambirani">Sambirani</option>
+                    <option value="aari-work">Aari Work</option>
                     <option value="blouse-stitching">Blouse Stitching</option>
+                    <option value="pooja-things">Poooja Things</option>
                   </select>
                 </div>
               </div>

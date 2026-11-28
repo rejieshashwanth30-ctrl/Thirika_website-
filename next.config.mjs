@@ -8,6 +8,15 @@ const nextConfig = {
       },
     ],
   },
+  async redirects() {
+    return [
+      {
+        source: '/shop/sambirani',
+        destination: '/shop/pooja-things',
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default nextConfig;

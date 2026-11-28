@@ -100,9 +100,13 @@ export default function ProductCard({ product, whatsAppNumber }: ProductCardProp
               ? '1 Gram Gold Jewellery'
               : product.category === 'hair-extensions'
               ? 'Hair Extensions'
-              : product.category === 'sambirani'
-              ? 'Sambirani'
-              : 'Blouse Stitching'}
+              : product.category === 'aari-work'
+              ? 'Aari Work'
+              : product.category === 'blouse-stitching'
+              ? 'Blouse Stitching'
+              : product.category === 'pooja-things' || product.category === 'sambirani'
+              ? 'Poooja Things'
+              : 'Thirika Aura'}
           </span>
           <Link
             href={`/shop/${product.category}/${product.slug}`}

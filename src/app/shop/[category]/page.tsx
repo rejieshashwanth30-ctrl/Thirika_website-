@@ -1,6 +1,6 @@
 import React from 'react';
 import { Metadata } from 'next';
-import { notFound } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 import { getProducts, getSiteSettings } from '@/lib/db';
 import { ProductCategory } from '@/types';
 import ShopClient from '../ShopClient';
@@ -10,8 +10,10 @@ const VALID_CATEGORIES: string[] = [
   'one-gram-gold',
   'jewellery', // legacy support
   'hair-extensions',
-  'sambirani',
+  'aari-work',
   'blouse-stitching',
+  'pooja-things',
+  'sambirani', // legacy support
 ];
 
 const CATEGORY_NAMES: Record<string, string> = {
@@ -19,8 +21,10 @@ const CATEGORY_NAMES: Record<string, string> = {
   'one-gram-gold': '1 Gram Gold Jewellery',
   'jewellery': '1 Gram Gold Jewellery',
   'hair-extensions': 'Hair Extensions',
-  'sambirani': 'Sambirani',
+  'aari-work': 'Aari Work',
   'blouse-stitching': 'Blouse Stitching',
+  'pooja-things': 'Poooja Things',
+  'sambirani': 'Poooja Things',
 };
 
 interface Props {
@@ -39,6 +43,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function CategoryPage({ params }: Props) {
+  // Gracefully redirect legacy sambirani to pooja-things
+  if (params.category === 'sambirani') {
+    redirect('/shop/pooja-things');
+  }
+
   if (!VALID_CATEGORIES.includes(params.category)) {
     notFound();
   }

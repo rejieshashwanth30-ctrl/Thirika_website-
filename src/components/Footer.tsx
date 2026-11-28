@@ -39,13 +39,13 @@ export default function Footer({ settings }: FooterProps) {
                   THIRIKA AURA
                 </span>
                 <span className="text-[9px] sm:text-[10px] uppercase tracking-[0.2em] text-aura-goldLight">
-                  EST. 2026 • BOUTIQUE
+                  EST. 2026
                 </span>
               </div>
             </div>
 
             <p className="text-xs sm:text-sm text-aura-cream/75 leading-relaxed max-w-sm mt-0.5">
-              Antique jewellery, 1 gram gold jewellery, fragrant sambirani, hair extensions, and made-to-measure blouse stitching.
+              Antique jewellery, 1 gram gold jewellery, hair extensions, aari work, blouse stitching, and poooja things.
             </p>
 
             {/* Direct WhatsApp Callout */}
@@ -62,7 +62,7 @@ export default function Footer({ settings }: FooterProps) {
             </div>
           </div>
 
-          {/* 5 Categories in Exact Required Order (1 col on mobile, 3 on desktop) */}
+          {/* 6 Categories in Exact Required Order (1 col on mobile, 3 on desktop) */}
           <div className="col-span-1 lg:col-span-3">
             <h3 className="font-serif text-xs uppercase tracking-wider text-aura-goldLight font-semibold mb-3">
               Shop Categories
@@ -84,13 +84,18 @@ export default function Footer({ settings }: FooterProps) {
                 </Link>
               </li>
               <li>
-                <Link href="/shop/sambirani" className="hover:text-aura-goldLight transition-colors">
-                  Sambirani
+                <Link href="/shop/aari-work" className="hover:text-aura-goldLight transition-colors">
+                  Aari Work
                 </Link>
               </li>
               <li>
                 <Link href="/stitching" className="hover:text-aura-goldLight transition-colors">
                   Blouse Stitching
+                </Link>
+              </li>
+              <li>
+                <Link href="/shop/pooja-things" className="hover:text-aura-goldLight transition-colors">
+                  Poooja Things
                 </Link>
               </li>
             </ul>

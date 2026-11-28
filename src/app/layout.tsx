@@ -22,7 +22,7 @@ const inter = Inter({
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSiteSettings();
-  const title = `${settings.businessName} — 1 Gram Gold Jewellery, Sambirani, Hair Extensions & Blouse Stitching`;
+  const title = `${settings.businessName} — Antique Jewellery, 1 Gram Gold, Hair Extensions, Aari Work, Blouse Stitching & Poooja Things`;
   const description = settings.tagline || settings.aboutStory;
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
 
@@ -34,12 +34,13 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     description,
     keywords: [
+      'antique jewellery',
       '1 gram gold jewellery',
-      'gold jewellery online',
-      'sambirani dhoop',
       'hair extensions',
+      'aari work',
       'blouse stitching',
-      'custom blouse stitching',
+      'poooja things',
+      'dhoop cups',
       'Thirika Aura',
       'Indian bridal jewellery',
     ],

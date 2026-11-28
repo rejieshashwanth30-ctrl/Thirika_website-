@@ -34,7 +34,7 @@ export default async function HomePage() {
   const displayProducts = featuredProducts.length > 0 ? featuredProducts : products.slice(0, 8);
   const approvedReviews = reviews.slice(0, 3);
 
-  // 5 Categories in the exact required order
+  // 6 Categories in the exact required order
   const categories = [
     {
       id: 'antique-jewellery',
@@ -67,13 +67,13 @@ export default async function HomePage() {
       delay: '3' as const,
     },
     {
-      id: 'sambirani',
+      id: 'aari-work',
       number: '04',
-      name: 'Sambirani',
-      nameTa: 'வாசனை சாம்பிராணி',
-      description: 'Fragrant dhoop cups and resin for daily puja and keeping your home peaceful and fresh.',
-      icon: Flame,
-      href: '/shop/sambirani',
+      name: 'Aari Work',
+      nameTa: 'ஆரி வேலைப்பாடு',
+      description: 'Intricate hand embroidery and bridal aari design work customized to your attire.',
+      icon: Sparkles,
+      href: '/shop/aari-work',
       delay: '4' as const,
     },
     {
@@ -85,6 +85,16 @@ export default async function HomePage() {
       icon: Scissors,
       href: '/stitching',
       delay: '1' as const,
+    },
+    {
+      id: 'pooja-things',
+      number: '06',
+      name: 'Poooja Things',
+      nameTa: 'பூஜைப் பொருட்கள்',
+      description: 'Aromatic cups, natural dhoop, and puja essentials for a peaceful, auspicious home.',
+      icon: Flame,
+      href: '/shop/pooja-things',
+      delay: '2' as const,
     },
   ];
 
@@ -103,10 +113,10 @@ export default async function HomePage() {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center flex flex-col items-center">
           
           <RevealOnScroll>
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-aura-border shadow-subtle mb-6">
-              <span className="w-2 h-2 rounded-full bg-aura-gold" />
-              <span className="text-xs uppercase tracking-[0.2em] text-aura-goldDark font-semibold">
-                Thirika Aura • Online Boutique
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-aura-border shadow-subtle mb-5 sm:mb-6">
+              <span className="w-1.5 h-1.5 rounded-full bg-aura-gold flex-shrink-0" />
+              <span className="text-[11px] sm:text-xs uppercase tracking-[0.16em] sm:tracking-[0.2em] text-aura-goldDark font-semibold whitespace-nowrap">
+                Elevate Your Everyday Aura
               </span>
             </div>
           </RevealOnScroll>
@@ -154,7 +164,7 @@ export default async function HomePage() {
             </div>
           </RevealOnScroll>
 
-          {/* Category Quick Navigation Links */}
+          {/* Category Quick Navigation Links (6 Categories) */}
           <RevealOnScroll delay="3">
             <div className="w-full pt-6 pb-2 border-t border-aura-borderLight flex flex-wrap items-center justify-center gap-2 sm:gap-2.5">
               <span className="text-xs uppercase tracking-[0.16em] text-aura-textMuted font-medium mr-1 hidden sm:inline">
@@ -164,7 +174,7 @@ export default async function HomePage() {
                 <Link
                   key={cat.id}
                   href={cat.href}
-                  className="px-3.5 py-1.5 rounded-full bg-white/80 hover:bg-white border border-aura-border hover:border-aura-gold text-aura-textPrimary text-xs font-medium transition-colors shadow-subtle flex items-center gap-1.5 tactile-button"
+                  className="px-3 py-1.5 rounded-full bg-white/80 hover:bg-white border border-aura-border hover:border-aura-gold text-aura-textPrimary text-xs font-medium transition-colors shadow-subtle flex items-center gap-1.5 tactile-button"
                 >
                   <span>{cat.name}</span>
                 </Link>
@@ -194,7 +204,7 @@ export default async function HomePage() {
       </section>
 
       {/* =================================================================== */}
-      {/* 2. CATEGORY TILES (Compact 2-col on mobile, 5-col on desktop)       */}
+      {/* 2. CATEGORY TILES (6 Categories in Exact Required Order)             */}
       {/* =================================================================== */}
       <section className="py-10 sm:py-16 bg-aura-ivory border-b border-aura-border">
         <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
@@ -209,38 +219,36 @@ export default async function HomePage() {
             <div className="w-12 sm:w-16 h-0.5 bg-aura-gold mx-auto rounded-full" />
           </RevealOnScroll>
 
-          {/* 5 Cards Grid - 2 columns on mobile, 5 columns on desktop */}
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-2.5 sm:gap-4 lg:gap-5">
-            {categories.map((cat, idx) => {
+          {/* 6 Cards Grid - 2 columns on mobile (3 equal rows), 6 on desktop */}
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-3.5 lg:gap-4">
+            {categories.map((cat) => {
               const Icon = cat.icon;
-              const isLast = idx === categories.length - 1;
               return (
                 <RevealOnScroll 
                   key={cat.id} 
                   delay={cat.delay}
-                  className={isLast ? 'col-span-2 md:col-span-1 lg:col-span-1' : ''}
                 >
                   <Link
                     href={cat.href}
-                    className="group bg-white rounded-xl sm:rounded-2xl border border-aura-border hover:border-aura-gold/70 p-3 sm:p-4 md:p-5 flex flex-col justify-between h-full tactile-card shadow-subtle hover:shadow-card transition-all"
+                    className="group bg-white rounded-xl sm:rounded-2xl border border-aura-border hover:border-aura-gold/70 p-3 sm:p-4 flex flex-col justify-between h-full tactile-card shadow-subtle hover:shadow-card transition-all"
                   >
                     <div>
                       {/* Compact Icon Block */}
-                      <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg bg-aura-cream border border-aura-borderLight flex items-center justify-center text-aura-goldDark mb-2.5 sm:mb-3 group-hover:scale-105 group-hover:border-aura-gold transition-all duration-300">
-                        <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
+                      <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-aura-cream border border-aura-borderLight flex items-center justify-center text-aura-goldDark mb-2 sm:mb-2.5 group-hover:scale-105 group-hover:border-aura-gold transition-all duration-300">
+                        <Icon className="w-4 h-4 sm:w-4.5 sm:h-4.5" />
                       </div>
 
                       <span className="text-[9px] sm:text-[10px] uppercase tracking-[0.18em] text-aura-gold font-semibold block mb-0.5">
                         {cat.number}
                       </span>
                       
-                      <h3 className="font-serif text-xs sm:text-sm md:text-base font-bold text-aura-textPrimary group-hover:text-aura-goldDark transition-colors leading-snug line-clamp-2">
+                      <h3 className="font-serif text-xs sm:text-sm font-bold text-aura-textPrimary group-hover:text-aura-goldDark transition-colors leading-snug line-clamp-2">
                         {cat.name}
                       </h3>
                     </div>
 
                     {/* Bottom CTA Link */}
-                    <div className="mt-2.5 sm:mt-3 pt-2 sm:pt-2.5 border-t border-aura-borderLight/80 flex items-center justify-between text-[10px] sm:text-xs font-semibold text-aura-goldDark">
+                    <div className="mt-2.5 pt-2 border-t border-aura-borderLight/80 flex items-center justify-between text-[10px] sm:text-xs font-semibold text-aura-goldDark">
                       <span>View items</span>
                       <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
                     </div>
@@ -345,7 +353,7 @@ export default async function HomePage() {
 
               <RevealOnScroll delay="1">
                 <p className="text-sm sm:text-base text-aura-textSecondary leading-relaxed">
-                  At Thirika Aura, we provide carefully finished jewellery, fragrant sambirani, hair extensions, and blouse tailoring. We coordinate directly with you on WhatsApp so you always know what you are ordering.
+                  At Thirika Aura, we provide carefully finished jewellery, hair extensions, aari work, blouse tailoring, and poooja things. We coordinate directly with you on WhatsApp so you always know what you are ordering.
                 </p>
                 <p className="text-sm sm:text-base text-aura-textSecondary leading-relaxed mt-2.5">
                   Whether you are looking for antique jewellery for a wedding, daily-wear micro gold jewellery, or custom blouse stitching to your exact fit, we are glad to help.
@@ -379,9 +387,9 @@ export default async function HomePage() {
               <RevealOnScroll delay="2">
                 <div className="p-5 rounded-2xl bg-aura-cream/50 border border-aura-border space-y-2">
                   <Flame className="w-5 h-5 text-aura-gold" />
-                  <h3 className="font-serif text-sm font-bold text-aura-textPrimary">Fragrant Sambirani</h3>
+                  <h3 className="font-serif text-sm font-bold text-aura-textPrimary">Poooja Things</h3>
                   <p className="text-xs text-aura-textSecondary leading-relaxed">
-                    Traditional aroma dhoop cups for daily morning puja and evening prayer.
+                    Traditional aroma dhoop cups and essentials for daily morning puja and evening prayer.
                   </p>
                 </div>
               </RevealOnScroll>
