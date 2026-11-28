@@ -3,6 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { usePathname } from 'next/navigation';
 import { PhoneCall, Youtube, MessageCircle } from 'lucide-react';
 import { useLanguage } from '@/locales/LanguageContext';
 import { SiteSettings } from '@/types';
@@ -12,6 +13,13 @@ interface FooterProps {
 }
 
 export default function Footer({ settings }: FooterProps) {
+  const pathname = usePathname();
+
+  // If on admin routes, do not render storefront footer
+  if (pathname?.startsWith('/admin')) {
+    return null;
+  }
+
   const { t } = useLanguage();
   const currentYear = new Date().getFullYear();
   const whatsAppNumber = settings.whatsAppNumber || '9363578091';

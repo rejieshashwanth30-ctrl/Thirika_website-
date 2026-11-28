@@ -3,6 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { usePathname } from 'next/navigation';
 import { X, Trash2, ArrowRight, ShoppingBag, ExternalLink, ShieldAlert } from 'lucide-react';
 import { useCart } from '@/lib/CartContext';
 import { useLanguage } from '@/locales/LanguageContext';
@@ -14,10 +15,11 @@ interface CartDrawerProps {
 }
 
 export default function CartDrawer({ settings }: CartDrawerProps) {
+  const pathname = usePathname();
   const { items, removeItem, updateQuantity, clearCart, subtotal, itemCount, isOpen, setIsOpen } = useCart();
   const { t } = useLanguage();
 
-  if (!isOpen) return null;
+  if (pathname?.startsWith('/admin') || !isOpen) return null;
 
   const phone = settings.whatsAppNumber || '9363578091';
   const origin = typeof window !== 'undefined' ? window.location.origin : (process.env.NEXT_PUBLIC_SITE_URL || 'https://thirikaaura.com');

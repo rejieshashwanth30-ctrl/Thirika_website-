@@ -35,53 +35,47 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    if (!supabase) {
+      return NextResponse.json(
+        { error: 'Supabase storage is not configured. Please check your Supabase environment variables.' },
+        { status: 500 }
+      );
+    }
+
     const buffer = Buffer.from(await file.arrayBuffer());
     const extension = file.name.split('.').pop() || 'jpg';
     const filename = `photo_${Date.now()}_${Math.random().toString(36).substring(2, 7)}.${extension}`;
 
-    // If Supabase Storage is configured and accessible, store in bucket
-    if (supabase) {
-      try {
-        const { data: uploadData, error: uploadError } = await supabase.storage
-          .from('product-photos')
-          .upload(filename, buffer, {
-            contentType: file.type,
-            upsert: false,
-          });
+    // Upload directly to Supabase Storage bucket 'product-photos'
+    const { data: uploadData, error: uploadError } = await supabase.storage
+      .from('product-photos')
+      .upload(filename, buffer, {
+        contentType: file.type,
+        upsert: false,
+      });
 
-        if (!uploadError && uploadData) {
-          const { data: publicUrlData } = supabase.storage
-            .from('product-photos')
-            .getPublicUrl(uploadData.path);
-
-          return NextResponse.json({
-            success: true,
-            url: publicUrlData.publicUrl,
-            filename,
-          });
-        }
-      } catch (err) {
-        console.warn('Supabase storage upload error, saving locally to public/uploads:', err);
-      }
+    if (uploadError) {
+      console.error('Supabase storage upload error:', uploadError);
+      return NextResponse.json(
+        { error: `Storage upload failed: ${uploadError.message}` },
+        { status: 500 }
+      );
     }
 
-    // Local file storage fallback: write directly to public/uploads/
-    const uploadDir = path.join(process.cwd(), 'public', 'uploads');
-    if (!fs.existsSync(uploadDir)) {
-      fs.mkdirSync(uploadDir, { recursive: true });
-    }
+    const { data: publicUrlData } = supabase.storage
+      .from('product-photos')
+      .getPublicUrl(uploadData.path);
 
-    const filePath = path.join(uploadDir, filename);
-    fs.writeFileSync(filePath, buffer);
-
-    const publicUrl = `/uploads/${filename}`;
     return NextResponse.json({
       success: true,
-      url: publicUrl,
+      url: publicUrlData.publicUrl,
       filename,
     });
-  } catch (error) {
+  } catch (error: any) {
     console.error('Image upload error:', error);
-    return NextResponse.json({ error: 'Failed to process image upload' }, { status: 500 });
+    return NextResponse.json(
+      { error: error.message || 'Failed to process image upload' },
+      { status: 500 }
+    );
   }
 }

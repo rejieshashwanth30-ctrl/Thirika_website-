@@ -20,7 +20,12 @@ const isSupabaseConfigured = Boolean(
 
 // Create server-side Supabase client if configured
 export const supabase = isSupabaseConfigured
-  ? createClient(supabaseUrl!, supabaseKey!)
+  ? createClient(supabaseUrl!, supabaseKey!, {
+      auth: {
+        persistSession: false,
+        autoRefreshToken: false,
+      },
+    })
   : null;
 
 // Local fallback store path
@@ -251,7 +256,6 @@ export async function getProductBySlug(slug: string): Promise<Product | null> {
 }
 
 export async function saveProduct(productData: Partial<Product> & { name: string; price: number; category: any }): Promise<Product> {
-  const store = ensureDataStore();
   const id = productData.id || crypto.randomUUID();
   const now = new Date().toISOString();
 
@@ -273,62 +277,85 @@ export async function saveProduct(productData: Partial<Product> & { name: string
   };
 
   if (isSupabaseConfigured && supabase) {
-    try {
-      const { error } = await supabase.from('products').upsert({
-        id: newProduct.id,
-        name: newProduct.name,
-        slug: newProduct.slug,
-        category: newProduct.category,
-        description: newProduct.description,
-        price: newProduct.price,
-        is_published: newProduct.isPublished,
-        is_featured: newProduct.isFeatured,
-        in_stock: newProduct.inStock,
-        display_order: newProduct.displayOrder,
-        options: newProduct.options,
-        updated_at: newProduct.updatedAt,
-      });
+    const { error } = await supabase.from('products').upsert({
+      id: newProduct.id,
+      name: newProduct.name,
+      slug: newProduct.slug,
+      category: newProduct.category,
+      description: newProduct.description,
+      price: newProduct.price,
+      is_published: newProduct.isPublished,
+      is_featured: newProduct.isFeatured,
+      in_stock: newProduct.inStock,
+      display_order: newProduct.displayOrder,
+      options: newProduct.options,
+      updated_at: newProduct.updatedAt,
+    });
 
-      if (!error && newProduct.images.length > 0) {
-        await supabase.from('product_images').delete().eq('product_id', newProduct.id);
-        const imageInserts = newProduct.images.map((img, idx) => ({
-          id: img.id || crypto.randomUUID(),
-          product_id: newProduct.id,
-          url: img.url,
-          alt_text: img.altText || newProduct.name,
-          display_order: idx,
-        }));
-        await supabase.from('product_images').insert(imageInserts);
-      }
-    } catch (e) {
-      console.warn('Supabase save error, writing locally:', e);
+    if (error) {
+      console.error('Supabase saveProduct error:', error);
+      throw new Error(`Database error saving product: ${error.message}`);
     }
+
+    if (newProduct.images && newProduct.images.length > 0) {
+      // Clear existing image links for this product
+      const { error: delError } = await supabase.from('product_images').delete().eq('product_id', newProduct.id);
+      if (delError) {
+        console.warn('Supabase delete old product images warning:', delError);
+      }
+
+      const imageInserts = newProduct.images.map((img, idx) => ({
+        id: img.id || crypto.randomUUID(),
+        product_id: newProduct.id,
+        url: img.url,
+        alt_text: img.altText || newProduct.name,
+        display_order: idx,
+      }));
+
+      const { error: imgError } = await supabase.from('product_images').insert(imageInserts);
+      if (imgError) {
+        console.error('Supabase saveProduct image error:', imgError);
+        throw new Error(`Database error saving product photos: ${imgError.message}`);
+      }
+    }
+  } else {
+    throw new Error('Supabase is not configured. Please check your Supabase environment variables.');
   }
 
-  // Update local store
-  const existingIdx = store.products.findIndex((p) => p.id === id);
-  if (existingIdx >= 0) {
-    store.products[existingIdx] = newProduct;
-  } else {
-    store.products.unshift(newProduct);
+  // Also update local store as secondary cache
+  try {
+    const store = ensureDataStore();
+    const existingIdx = store.products.findIndex((p) => p.id === id);
+    if (existingIdx >= 0) {
+      store.products[existingIdx] = newProduct;
+    } else {
+      store.products.unshift(newProduct);
+    }
+    saveLocalStore(store);
+  } catch (storeErr) {
+    console.warn('Local store update warning:', storeErr);
   }
-  saveLocalStore(store);
 
   return newProduct;
 }
 
 export async function deleteProduct(id: string): Promise<boolean> {
   if (isSupabaseConfigured && supabase) {
-    try {
-      await supabase.from('products').delete().eq('id', id);
-    } catch (e) {
-      console.warn('Supabase delete error:', e);
+    const { error } = await supabase.from('products').delete().eq('id', id);
+    if (error) {
+      console.error('Supabase deleteProduct error:', error);
+      throw new Error(`Database error deleting product: ${error.message}`);
     }
+  } else {
+    throw new Error('Supabase is not configured.');
   }
 
-  const store = ensureDataStore();
-  store.products = store.products.filter((p) => p.id !== id);
-  saveLocalStore(store);
+  try {
+    const store = ensureDataStore();
+    store.products = store.products.filter((p) => p.id !== id);
+    saveLocalStore(store);
+  } catch {}
+
   return true;
 }
 

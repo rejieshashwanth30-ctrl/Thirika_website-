@@ -76,6 +76,11 @@ export default function Header({ settings }: HeaderProps) {
     }
   }, [searchOpen]);
 
+  // If on admin routes, do not render storefront header
+  if (pathname?.startsWith('/admin')) {
+    return null;
+  }
+
   const whatsAppNumber = settings.whatsAppNumber || '9363578091';
   const youtubeUrl = settings.youtubeUrl || 'https://youtube.com/@thirikaaura?si=py1T0u6R2CHd42Mo';
 

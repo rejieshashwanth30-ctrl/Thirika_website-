@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { revalidatePath } from 'next/cache';
 import { verifyAdminSession } from '@/lib/auth';
 import { getProducts, saveProduct, deleteProduct } from '@/lib/db';
 
@@ -29,10 +30,24 @@ export async function POST(req: NextRequest) {
     }
 
     const saved = await saveProduct(data);
+
+    // Revalidate affected storefront pages and admin
+    try {
+      revalidatePath('/', 'layout');
+      revalidatePath('/shop');
+      revalidatePath(`/shop/${saved.category}`);
+      revalidatePath('/admin');
+    } catch (revalErr) {
+      console.warn('Revalidation warning:', revalErr);
+    }
+
     return NextResponse.json({ success: true, product: saved });
-  } catch (error) {
+  } catch (error: any) {
     console.error('Error saving product:', error);
-    return NextResponse.json({ error: 'Failed to save product' }, { status: 500 });
+    return NextResponse.json(
+      { error: error.message || 'Failed to save product to database' },
+      { status: 500 }
+    );
   }
 }
 
@@ -51,9 +66,21 @@ export async function DELETE(req: NextRequest) {
     }
 
     await deleteProduct(id);
+
+    try {
+      revalidatePath('/', 'layout');
+      revalidatePath('/shop');
+      revalidatePath('/admin');
+    } catch (revalErr) {
+      console.warn('Revalidation warning:', revalErr);
+    }
+
     return NextResponse.json({ success: true });
-  } catch (error) {
+  } catch (error: any) {
     console.error('Error deleting product:', error);
-    return NextResponse.json({ error: 'Failed to delete product' }, { status: 500 });
+    return NextResponse.json(
+      { error: error.message || 'Failed to delete product from database' },
+      { status: 500 }
+    );
   }
 }

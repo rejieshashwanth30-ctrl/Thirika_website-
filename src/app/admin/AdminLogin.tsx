@@ -97,11 +97,19 @@ export default function AdminLogin() {
           </button>
         </form>
 
-        <div className="mt-8 pt-6 border-t border-aura-borderLight text-center">
+        <div className="mt-8 pt-6 border-t border-aura-borderLight text-center space-y-3">
           <p className="text-[11px] text-aura-textMuted flex items-center justify-center gap-1.5">
             <ShieldCheck className="w-3.5 h-3.5 text-aura-gold" />
             <span>Protected by server session and brute-force lock</span>
           </p>
+          <div>
+            <a
+              href="/"
+              className="text-xs text-aura-goldDark hover:underline inline-flex items-center gap-1 font-medium"
+            >
+              <span>← Return to Live Website</span>
+            </a>
+          </div>
         </div>
       </div>
     </div>
